@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+:root {
+  --bg: #f5f7fb;
+  --card-bg: #ffffff;
+  --primary: #1c7ed6;
+  --primary-dark: #1864ab;
+  --accent: #1c7ed6;
+  --text: #1f2a37;
+  --muted: #6c7a89;
+  --border: #e1e7ef;
+  --shadow: 0 20px 45px rgba(15, 23, 42, 0.10);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  background: radial-gradient(circle at top, rgba(28, 126, 214, 0.12), transparent 50%) var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ====== HEADINGS ====== */
+h1 {
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* ====== TEXT ====== */
+p {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* ====== LAYOUT CARDS ====== */
+.page-wrapper,
+.wrapper,
+.page,
+.container,
+.card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+
+.page-wrapper,
+.page,
+.wrapper {
+  width: min(100%, 980px);
+  margin: 40px auto;
+  text-align: center;
+}
+
+/* ====== IMAGE (INDEX) ====== */
+.hero-image {
+  display: block;
+  margin: 20px auto;
+  max-width: 380px;
+  width: 100%;
+  height: auto;
+}
+
+/* ====== FORMS ====== */
+.form-grid {
+  display: grid;
+  gap: 18px;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #fafcff;
+  color: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(28, 126, 214, 0.18);
+  outline: none;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ====== BUTTONS ====== */
+.btn,
+button,
+input[type="submit"] {
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(28, 126, 214, 0.25);
+}
+
+.btn-secondary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ====== TABLE ====== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.table th,
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  font-size: 15px;
+}
+
+.table th {
+  background: rgba(28, 126, 214, 0.08);
+  font-weight: 700;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ====== TAG ====== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(28, 126, 214, 0.1);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* ====== GRIDS ====== */
+.stacked-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 640px) {
+  .page-wrapper,
+  .wrapper,
+  .page,
+  .container,
+  .card {
+    padding: 20px;
+    margin: 20px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .hero-image {
+    max-width: 280px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ====== INDEX PAGE SIZE FIX ====== */
+.index-card {
+  max-width: 520px;
+  padding: 24px;
+}
+
+.index-card h1 {
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.index-card p {
+  font-size: 15px;
+}
+
+.index-card .hero-image {
+  max-width: 260px;
+  margin: 16px auto;
+}
+
+/* ====== FIX GREEN FIELD COLOR (ADDED ONLY) ====== */
+input,
+select,
+textarea {
+  accent-color: var(--primary);
+}
+
